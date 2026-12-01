@@ -2,9 +2,9 @@
 
 🚀 **在线试用 | Try it online**：https://melinda-mel.github.io/start-small/ ——打开就能用，不用下载。Open it and start using it right away, no download needed.
 
-把拖延症任务拆成能立刻上手的小步骤，一步步做完；也帮你从一堆事里排出「今天先做哪件」，不用卡在选哪个上。单文件网页应用，数据只存在你自己的浏览器里。
+把拖延症任务拆成能立刻上手的小步骤，一步步做完；也帮你从一堆事里排出「今天先做哪件」，不用卡在选哪个上；每天固定要做的事，还有一条「日课」链带着你走完。单文件网页应用，数据只存在你自己的浏览器里。
 
-Turn a daunting task into tiny first steps you can start right away — and tell you which one to do first, so you never get stuck deciding. A single-file web app; your data stays in your own browser.
+Turn a daunting task into tiny first steps you can start right away — and tell you which one to do first, so you never get stuck deciding; a daily chain walks you through the things you do every day. A single-file web app; your data stays in your own browser.
 
 ## 长什么样 | Screenshots
 
@@ -34,10 +34,15 @@ There are three tabs at the bottom, for the different moments when you get stuck
 **💡 Give me a plan (left)** — for breaking things down.
 Type a big, intimidating task, hit "给我方案" (Give me a plan), and it splits it into small steps you can start right away. Use this when you know what to do but don't know where to begin.
 
-**🎯 今天先做（右边）** —— 用来选先做哪件。
+**🎯 今天先做（中间）** —— 用来选先做哪件。
 它把你手上所有没做完的计划按截止日期排好，直接告诉你"今天就从这个开始"，点一下就跳进去接着做。适合"一堆事堆着，反而卡在先做哪个"的时候——对拖延症和 ADHD 来说，分不清优先级往往才是真正卡住的地方，这个 Tab 就是帮你把这步决定省掉。
-**🎯 Today's pick (right)** — for choosing what to do first.
+**🎯 Today's pick (middle)** — for choosing what to do first.
 It takes all your unfinished plans, sorts them by deadline, and flat-out tells you "start with this one today." Tap it and you're straight into the task. Use this when too many things pile up and you freeze over which to do first — for people with procrastination or ADHD, not knowing the priority is often the real blocker. This tab removes that decision for you.
+
+**⛓️ 日课（右边）** —— 用来过每天固定要做的事。
+把固定流程（晨间启动、睡前复盘这类）排成一条链，点开始，计时器一步步带你走完，今天不需要做任何决定。走完自动记一天，断签不清零，只记好日子。
+**⛓️ Daily chain (right)** — for the things you do every day.
+Line up a fixed routine (morning kick-off, evening review), hit start, and a timer walks you through step by step — no decisions needed today. Finishing logs the day; streaks never reset, only the good days count.
 
 ## 怎么用 | How to use
 
@@ -66,11 +71,20 @@ The breakdown follows a fixed strategy, inspired by Goblin Tools' Magic ToDo and
 - **长口喷自动加步 | Longer rants, more steps**：原话超过约 120 字，步数预算自动升一档，避免大项目被挤成 8 步；嫌多可以在设置里调「粗」。
   Rants over ~120 characters automatically get a bigger step budget, so big projects don't get squeezed into 8 steps. Prefer fewer? Set it to "粗" (coarse) in Settings.
 
+## 还有这些 | More inside
 
-**⛓️ 日课（右边）** —— 用来过每天固定要做的事。
-把固定流程（晨间启动、睡前复盘这类）排成一条链，点开始，计时器一步步带你走完，今天不需要做任何决定。断签不清零，只记好日子。
-**⛓️ Daily chain (right)** — for the things you do every day.
-Line up a fixed routine (morning kick-off, evening review), hit start, and a timer walks you through step by step — no decisions needed today. Streaks never reset; only the good days count.
+- **教练盯着你 | A coach on your back**：执行页有一位教练陪你一步步走、说话打气。六位人选：行动官、鼓掌官、同行者、实干家、挑剔官、结果官，点头像就能换。教练只负责盯人和说话，不参与拆解逻辑。
+  The focus page comes with a coach who walks you through each step and talks you through it — six to choose from, swap them anytime. Coaches cheer; they don't plan.
+- **越用越懂你 | Learns your taste**：你手动改过的步骤、整份重拆时补充的条件，都会被记成拆解偏好（只存你本机），下次拆解自动带上。
+  Manual tweaks and conditions you add when re-breaking a plan are remembered as preferences (on your device only) and applied automatically next time.
+- **步骤能再加工 | Steps are editable**：哪一步还是太大 →「再拆细」；不顺眼 →「让教练改这步」；整份计划能「改原话」看回你当时的原话，改完可「整份重拆」。
+  Any step can be split further or rewritten by the coach; the whole plan can be re-broken from your edited original words.
+- **日课能攒 | Routines are buildable**：新建日课从模板一键起步，名称、图标、步骤、每步时长、顺序都能改；跑课时可暂停、可跳过。
+  Build routines from ready-made templates; edit names, icons, steps, durations and order; pause or skip mid-run.
+- **念头随手记 | Catch stray thoughts**：右下角「记一下」，冒出来的念头一句话存下，不打断手上的事。首页有路线库（拆过的计划都在）和活跃热力图，坚持了多少天一眼看得见。
+  The "记一下" button in the corner saves a stray thought in one line without interrupting what you're doing. The home page keeps a library of past plans and an activity heatmap, so your streak is visible at a glance.
+- **设置 | Settings**：个人画像（每次拆解都带上）、拆多细（粗 / 中 / 细）、拆解模型（Flash 便宜 / Pro 更强）、导出备份 / 导入备份。
+  Settings: personal profile, step granularity (coarse / mid / fine), planning model (Flash cheap / Pro stronger), export / import backup.
 
 ## 常见问题 | FAQ
 
@@ -80,9 +94,9 @@ Line up a fixed routine (morning kick-off, evening review), hit start, and a tim
 A built-in key would mean paying for everyone's API calls and piling their usage onto one account. No key is bundled here; yours stays in your own browser and is never uploaded or backed up.
 
 **断网还能用吗？**
-拆解任务和「今天先做」排序要联网调 DeepSeek；已经拆好的计划、执行页的倒计时、本机数据都不需要网。
+拆解任务和「今天先做」排序要联网调 DeepSeek；已经拆好的计划、执行页的倒计时、日课（整条链和计时器）、本机数据都不需要网。
 **Does it work offline?**
-Breaking a task down and the "Today's pick" ranking need the internet for DeepSeek. Once a plan exists, the focus page with its timer and all your local data work offline.
+Breaking a task down and the "Today's pick" ranking need the internet for DeepSeek. Once a plan exists, the focus page with its timer, the whole Daily chain feature, and all your local data work offline.
 
 **数据会丢吗？**
 数据只存在浏览器里，清浏览器数据或换浏览器就没了。设置里有「导出备份 / 导入备份」，建议偶尔导出一份存着。没有云同步，这是刻意的。
