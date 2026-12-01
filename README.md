@@ -47,6 +47,22 @@ It takes all your unfinished plans, sorts them by deadline, and flat-out tells y
 4. 拆好之后点「接着走」，一次只显示一步，还会帮你计时。做完一步再走下一步。
    After planning, tap "接着走" (Keep going) to focus on one step at a time, with a timer. Finish one step before moving to the next.
 
+## 拆解策略 | How it breaks things down
+
+拆解不是随便切段，背后有一套固定策略。灵感来自 Goblin Tools 的 Magic ToDo，结合 ADHD 用户「动不了」的实际卡点重新设计：
+The breakdown follows a fixed strategy, inspired by Goblin Tools' Magic ToDo and redesigned around where people with ADHD actually get stuck:
+
+- **全量承接 | Catch everything**：你口喷的一大段话，里面的博主、平台、工具、数量、期限、愿望逐条清点，每条都要有去处——成一步、并进步、或进标题，不许丢。
+  Everything in your rant gets inventoried — people, platforms, tools, numbers, deadlines, wishes — and each one lands somewhere: a step, merged into a step, or the plan title.
+- **先定事、再搭台、后开工 | Decide, build, then do**：没拍板的选择先给一步去试，搭工具建表格跟上，然后才是日常干活。
+  Undecided choices get a step first (try them, pick one), then setup (build the sheet, wire the tools), then the daily work.
+- **愿望翻译成动作 | Wishes become steps**：「希望一年做到 10 万粉」会被拆成「写下涨粉路线」这种能动手的一步，不是口号，也不许丢。
+  "I hope to hit 100k followers in a year" becomes an actionable step like "draft the growth roadmap" — never a slogan, never dropped.
+- **后半段不砍 | Don't stop at launch**：拆到「发出第一条」不算完——看数据、复盘优化、涨粉策略、找业务机会这些运营增长块必须各占一步，不然只算拆了一半。
+  Stopping at "publish the first post" is only half a plan — reviewing data, iterating, growth strategy, and business ideas each get their own steps.
+- **长口喷自动加步 | Longer rants, more steps**：原话超过约 120 字，步数预算自动升一档，避免大项目被挤成 8 步；嫌多可以在设置里调「粗」。
+  Rants over ~120 characters automatically get a bigger step budget, so big projects don't get squeezed into 8 steps. Prefer fewer? Set it to "粗" (coarse) in Settings.
+
 ## 常见问题 | FAQ
 
 **为什么不内置一个 Key，要我自己填？**
