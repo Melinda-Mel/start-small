@@ -697,6 +697,89 @@ textarea{resize:none}
 .tabbar .tab .ln{height:2px;width:22px;border-radius:2px;background:transparent;margin-top:1px}
 .tabbar .tab.on .ln{background:var(--acc)}
 
+/* ---------- 日课（固定流程链） ---------- */
+#v-flow .fl-top{margin-top:16px}
+#v-flow .fl-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+#v-flow .fl-title{font-family:var(--serif);font-size:21px;line-height:1.35;margin-top:6px;color:var(--ink)}
+#v-flow .fl-sub{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.65}
+.rcard{
+  margin-top:12px;border:1px solid var(--line2);border-radius:14px;
+  background:var(--paper);padding:15px 16px;
+}
+.rcard .r1{display:flex;align-items:center;gap:10px}
+.rcard .ric{font-size:22px;line-height:1}
+.rcard .rname{font-weight:600;font-size:15.5px;flex:1;min-width:0}
+.rcard .rstk{font-family:var(--mono);font-size:10px;color:var(--acc);letter-spacing:.06em;flex:none}
+.rcard .rmeta{font-family:var(--mono);font-size:10px;color:var(--mut);margin-top:8px;letter-spacing:.06em}
+.rcard .rmeta .today{color:var(--ok)}
+.rcard .rsteps{margin-top:9px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.rcard .rgo{margin-top:12px;display:flex;gap:8px}
+.rcard .rgo .go{
+  flex:1;background:var(--ink);color:var(--paper);border-radius:10px;
+  padding:11px;font-size:13.5px;font-weight:600;text-align:center;letter-spacing:.06em;
+}
+.rcard .rgo .go:active{transform:scale(.99)}
+.rcard .rgo .edit{flex:none;width:64px;border:1px solid var(--line2);border-radius:10px;color:var(--sub);font-size:12.5px}
+.fl-tpl{margin-top:12px;border:1px dashed var(--line2);border-radius:14px;padding:14px 16px}
+.fl-tpl .t1{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
+.fl-tpl .t1 .tm{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--mut);font-weight:400}
+.fl-tpl .t2{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.7}
+.fl-tpl .add{margin-top:10px;border:1px solid var(--acc);color:var(--acc);border-radius:9px;padding:8px;font-size:12.5px;width:100%}
+/* 编辑器 */
+#v-fedit .fename{
+  width:100%;border-bottom:1px solid var(--line);padding:9px 2px;
+  font-size:17px;font-weight:600;letter-spacing:0;
+}
+#v-fedit .feicon{
+  width:56px;border-bottom:1px solid var(--line);padding:6px 2px;
+  font-size:22px;text-align:center;letter-spacing:0;
+}
+.fstep{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--hair)}
+.fstep:last-child{border-bottom:0}
+.fstep .idx{font-family:var(--mono);font-size:10px;color:var(--mut);width:16px;flex:none;text-align:center}
+.fstep input.tt{flex:1;min-width:0;border-bottom:1px solid var(--line);padding:6px 2px;font-size:14px;letter-spacing:0}
+.fstep input.mm{width:46px;flex:none;border-bottom:1px solid var(--line);padding:6px 2px;font-size:13px;text-align:right;font-family:var(--mono);letter-spacing:0}
+.fstep .mv{flex:none;width:27px;height:27px;border:1px solid var(--line2);border-radius:8px;color:var(--sub);font-size:11.5px;flex-shrink:0}
+.fstep .mv.del{border-color:#dcb9a8;color:var(--acc)}
+#v-fedit .fehint{font-size:11.5px;color:var(--mut);line-height:1.65;margin-top:10px}
+#v-fedit .fedel{color:var(--acc);border-color:#dcb9a8}
+/* 跑课层（深色全屏） */
+.rflow{position:fixed;inset:0;background:var(--dark);color:var(--darkink);display:none;flex-direction:column;z-index:46}
+.rflow.on{display:flex}
+.rflow .prog{height:3px;background:#26261f}
+.rflow .prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.rflow .rhead{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:calc(16px + env(safe-area-inset-top)) 20px 0;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--darksub);
+}
+.rflow .rhead button{font-size:12px;color:var(--darksub)}
+.rflow .rbody{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:0 26px 10px;max-width:480px;margin:0 auto;width:100%;
+}
+.rflow .rem{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#7e7a70;margin-bottom:10px}
+.rflow .rtitle{font-family:var(--serif);font-size:30px;line-height:1.42;font-weight:600;letter-spacing:.02em}
+.rflow .rsub{font-size:13.5px;color:#a09d94;margin-top:12px;line-height:1.7}
+.rflow .rnum{font-size:60px;line-height:1.1;letter-spacing:-.02em;margin-top:26px;font-variant-numeric:tabular-nums;color:#faf9f5;font-weight:500}
+.rflow .rnum.pause{color:#8f8b80}
+.rflow .rbar{margin-top:14px;height:4px;border-radius:999px;background:#2c2c25;overflow:hidden}
+.rflow .rbar i{display:block;height:100%;width:0;background:var(--acc-l);transition:width .9s linear}
+.rflow .rnext{font-family:var(--mono);font-size:10.5px;color:#8f8b80;margin-top:14px;letter-spacing:.06em;line-height:1.6}
+.rflow .rfoot{padding:0 16px calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;width:100%}
+.rflow .rfoot .main{
+  display:block;width:100%;background:var(--acc);color:#fff;border-radius:12px;
+  padding:16px;font-size:15.5px;font-weight:600;text-align:center;letter-spacing:.06em;
+}
+.rflow .rfoot .row{display:flex;gap:8px;margin-top:9px}
+.rflow .rfoot .row button{flex:1;border:1px solid #34342c;color:#b3b0a7;border-radius:10px;padding:11px;font-size:12.5px}
+.rflow .fin{text-align:center}
+.rflow .fin .fe{font-size:44px;margin-bottom:16px}
+.rflow .fin .ft{font-family:var(--serif);font-size:24px;line-height:1.5;font-weight:600}
+.rflow .fin .fs{font-size:13.5px;color:#a09d94;margin-top:12px;line-height:1.7}
+.rflow .fin .fstk{margin-top:18px;font-family:var(--mono);font-size:11px;color:var(--acc-l);letter-spacing:.08em}
+.rflow .fin .main{margin-top:26px}
+
 /* ---------- 今天先做 ---------- */
 #v-pick .pk-top{margin-top:16px}
 #v-pick .pk-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
@@ -973,6 +1056,30 @@ textarea{resize:none}
     <div class="spacer"></div>
   </section>
 
+<!-- ============ 日课（固定流程链） ============ -->
+  <section class="view" id="v-flow">
+    <div class="hd">
+      <span class="t">DAILY CHAIN</span>
+      <button class="lnk" onclick="flowHelp()">这是什么？</button>
+    </div>
+    <div class="fl-top">
+      <div class="fl-kicker">ROUTINE</div>
+      <div class="fl-title">日课 · 每天固定要做的事</div>
+      <div class="fl-sub">把固定要做的事排成一条链，点开始，计时器一步步带你走完。今天不需要做任何决定。</div>
+    </div>
+    <div id="flBody"></div>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- ============ 日课编辑器 ============ -->
+  <section class="view" id="v-fedit">
+    <div class="hd">
+      <button class="lnk" onclick="feditClose()">← 返回</button>
+      <button class="lnk" onclick="feditSave()">保存</button>
+    </div>
+    <div id="feBody"></div>
+    <div class="spacer"></div>
+  </section>
 </div>
 
 <!-- ============ 底部 Tab 栏 ============ -->
@@ -982,6 +1089,9 @@ textarea{resize:none}
   </button>
   <button class="tab" id="tab-pick" onclick="switchTab('pick')">
     <span class="ic">🎯</span><span>今天先做</span><span class="ln"></span>
+  </button>
+  <button class="tab" id="tab-flow" onclick="switchTab('flow')">
+    <span class="ic">⛓️</span><span>日课</span><span class="ln"></span>
   </button>
 </div>
 
@@ -1023,6 +1133,17 @@ textarea{resize:none}
   </div>
 </div>
 
+<!-- ============ 跑日课（Routinery 式流程链） ============ -->
+<div class="rflow" id="rflow">
+  <div class="prog"><i id="rfProg"></i></div>
+  <div class="rhead">
+    <span class="mono" id="rfIdx">1 / 1</span>
+    <button onclick="rfExit()">退出</button>
+  </div>
+  <div class="rbody" id="rfBody"></div>
+  <div class="rfoot" id="rfFoot"></div>
+</div>
+
 <!-- ============ 弹层 ============ -->
 <div class="mask" id="mask" onclick="if(event.target.id==='mask')closeSheet()">
   <div class="sheet" id="sheet"></div>
@@ -1049,6 +1170,7 @@ const DEFAULT = {
   grain: "coarse",
   draft: "",
   plans: [],
+  routines: [],  // 日课：固定流程链 {id,name,icon,steps:[{title,mins}],dates:[...]},dates=走完的日期（断签不清零，只记好日子）
   routes: [],
   ideas: [],
   notes: [],
@@ -2556,6 +2678,292 @@ function reopenPlan(id){
   if(p) openPlan(p);
 }
 
+/* ================= 日课：固定流程链 =================
+   Routinery 式：顺序排好 + 每步计时 + 自动接力。
+   设计原则（抄它的精华，避它的雷）：
+   - 断签不清零：dates 只记好日子，streak 展示「今天或昨天」起算，断了不羞辱
+   - 模板起步：不做空白创建，三条现成链一键开课
+   - mins=0 的步不自动切，做完了手动确认 */
+const FL_TMPL = [
+  {name:"晚间收尾", icon:"🌙", steps:[
+    {title:"洗澡",mins:20},{title:"护肤",mins:10},{title:"读书",mins:15},{title:"上床睡觉",mins:5}]},
+  {name:"视频学习链", icon:"📚", steps:[
+    {title:"视频 1",mins:20},{title:"视频 2",mins:20},{title:"视频 3",mins:20},{title:"写三行复盘",mins:10}]},
+  {name:"晨间启动", icon:"☀️", steps:[
+    {title:"起床喝一大杯水",mins:2},{title:"拉伸",mins:5},{title:"洗漱",mins:10},{title:"吃早饭",mins:15}]}
+];
+/* 连续天数：从今天算，今天没跑就从昨天算（昨天的连续还在，今天补上就接住） */
+function flowStreak(r){
+  const set = new Set(r.dates||[]);
+  if(!set.size) return 0;
+  const d = new Date();
+  if(!set.has(dayKey(d))) d.setDate(d.getDate()-1);
+  let n = 0;
+  while(set.has(dayKey(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function flowTotalMins(r){ return (r.steps||[]).reduce((a,s)=>a+(+s.mins||0),0); }
+
+function renderFlow(){
+  const el = $("flBody");
+  const rs = S.routines || [];
+  const todayK = dayKey();
+  const cards = rs.map(r=>{
+    const doneToday = (r.dates||[]).includes(todayK);
+    const stk = flowStreak(r);
+    const chain = (r.steps||[]).map((s,i)=>
+      `${i+1}. ${esc(s.title)}${(+s.mins>0)?` ${s.mins}′`:""}`).join("<br>");
+    return `<div class="rcard">
+      <div class="r1" onclick="feditOpen('${r.id}')">
+        <span class="ric">${r.icon||"⛓️"}</span>
+        <span class="rname">${esc(r.name)}</span>
+        ${stk>0?`<span class="rstk">连续 ${stk} 天</span>`:""}
+      </div>
+      <div class="rmeta">${(r.steps||[]).length} 步 · 约 ${flowTotalMins(r)} 分钟${doneToday?` · <span class="today">今天已走完</span>`:""}</div>
+      <div class="rsteps">${chain}</div>
+      <div class="rgo">
+        <button class="go" onclick="flowStart('${r.id}')">${doneToday?"再走一遍":"开始"}</button>
+        <button class="edit" onclick="feditOpen('${r.id}')">编辑</button>
+      </div>
+    </div>`;
+  }).join("");
+  const tpls = rs.length ? "" :
+    `<div class="fl-sub" style="margin-top:18px">先从一条现成的开始，进来随便改：</div>` +
+    FL_TMPL.map((t,i)=>`
+    <div class="fl-tpl">
+      <div class="t1"><span style="font-size:20px">${t.icon}</span>${esc(t.name)}
+        <span class="tm">约 ${t.steps.reduce((a,s)=>a+s.mins,0)} 分钟</span></div>
+      <div class="t2">${t.steps.map(s=>esc(s.title)+" "+s.mins+"′").join(" → ")}</div>
+      <button class="add" onclick="flowAddTmpl(${i})">＋ 用这条开课</button>
+    </div>`).join("");
+  el.innerHTML = cards + tpls +
+    `<button class="ghost" style="margin-top:14px" onclick="feditOpen(null)">＋ 新建日课</button>`;
+}
+function flowAddTmpl(i){
+  const t = FL_TMPL[i];
+  S.routines.unshift({
+    id: uid(), name: t.name, icon: t.icon,
+    steps: t.steps.map(s=>({...s})),
+    dates: [], createdAt: Date.now()
+  });
+  save(); renderFlow(); toast("加好了 · 点卡片随便改");
+}
+function flowHelp(){
+  openSheet(`
+    <div class="grab"></div>
+    <div class="sh-t">日课是什么</div>
+    <div class="fld">
+      <div class="hint">把每天固定要做的事（比如：看视频 → 洗澡 → 护肤 → 读书 → 睡觉）排成一条链。<br><br>
+      点「开始」之后计时器带着你走：每步到点自动切下一步，不用自己记「接下来干嘛」。中途可以暂停、跳过、加一分钟。<br><br>
+      走完一天记一天。断了不清零、不惩罚——补上就行。</div>
+    </div>
+    <div class="act"><button class="s" onclick="closeSheet()">知道了</button></div>
+  `);
+}
+
+/* ---------- 编辑器 ---------- */
+let feId = null, feData = null;
+function feditOpen(id){
+  feId = id;
+  const r = id ? (S.routines||[]).find(x=>x.id===id) : null;
+  feData = r ? JSON.parse(JSON.stringify(r))
+             : {name:"", icon:"⛓️", steps:[{title:"",mins:10}], dates:[]};
+  if(!feData.steps || !feData.steps.length) feData.steps = [{title:"",mins:10}];
+  show("fedit");
+}
+function feditPaint(){
+  $("feBody").innerHTML = `
+    <input class="fename" id="feName" value="${esc(feData.name)}" placeholder="这条课叫什么？比如：晚间收尾">
+    <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
+      <span style="font-size:12px;color:var(--mut)">图标</span>
+      <input class="feicon" id="feIcon" value="${esc(feData.icon||"")}" maxlength="4">
+      <span style="font-size:11.5px;color:var(--mut)">随便放个 emoji</span>
+    </div>
+    <div class="rule" style="margin-top:16px"></div>
+    <div id="feSteps"></div>
+    <div class="fehint">分钟数 = 这一步的时长，到点自动切下一步；填 <b>0</b> 表示不计时，做完了手动确认。↑↓ 调顺序。</div>
+    <button class="ghost" style="margin-top:12px" onclick="feStepAdd()">＋ 加一步</button>
+    ${feId?`<button class="ghost fedel" style="margin-top:10px" onclick="feDelete()">删掉这条日课</button>`:""}
+  `;
+  $("feName").onchange = e=>{ feData.name = e.target.value.trim(); };
+  $("feIcon").onchange = e=>{ feData.icon = e.target.value.trim(); };
+  fePaintSteps();
+}
+function fePaintSteps(){
+  $("feSteps").innerHTML = feData.steps.map((s,i)=>`
+    <div class="fstep">
+      <span class="idx">${i+1}</span>
+      <input class="tt" value="${esc(s.title)}" placeholder="这一步做什么" onchange="feUpd(${i},'title',this.value)">
+      <input class="mm" type="number" min="0" max="180" value="${+s.mins||0}" onchange="feUpd(${i},'mins',Math.max(0,Math.min(180,Math.round(+this.value||0))))">
+      <button class="mv" onclick="feMove(${i},-1)">↑</button>
+      <button class="mv" onclick="feMove(${i},1)">↓</button>
+      <button class="mv del" onclick="feDel(${i})">✕</button>
+    </div>`).join("");
+}
+function feUpd(i, k, v){
+  if(!feData.steps[i]) return;
+  feData.steps[i][k] = (k==="mins") ? Math.max(0, Math.round(+v||0)) : v.trim();
+  if(k==="mins") fePaintSteps();
+}
+function feMove(i, d){
+  const j = i + d;
+  if(j<0 || j>=feData.steps.length) return;
+  [feData.steps[i], feData.steps[j]] = [feData.steps[j], feData.steps[i]];
+  fePaintSteps();
+}
+function feDel(i){
+  if(feData.steps.length<=1){ toast("至少留一步"); return; }
+  feData.steps.splice(i,1);
+  fePaintSteps();
+}
+function feStepAdd(){
+  feData.steps.push({title:"",mins:10});
+  fePaintSteps();
+}
+function feditSave(){
+  feData.name = ($("feName").value||"").trim() || "未命名日课";
+  feData.icon = ($("feIcon").value||"").trim() || "⛓️";
+  const steps = feData.steps.filter(s=>(s.title||"").trim());
+  if(!steps.length){ toast("至少要有一个有名字的步骤"); return; }
+  feData.steps = steps.map(s=>({title:s.title.trim(), mins:Math.max(0,Math.round(+s.mins||0))}));
+  if(feId){
+    const r = (S.routines||[]).find(x=>x.id===feId);
+    if(r) Object.assign(r, {name:feData.name, icon:feData.icon, steps:feData.steps});
+  }else{
+    S.routines.unshift({id:uid(), name:feData.name, icon:feData.icon, steps:feData.steps, dates:[], createdAt:Date.now()});
+  }
+  save(); show("flow"); toast("存好了");
+}
+function feditClose(){ show("flow"); }
+function feDelete(){
+  const i = (S.routines||[]).findIndex(x=>x.id===feId);
+  if(i<0) return;
+  openSheet(`
+    <div class="grab"></div>
+    <div class="sh-t">删掉「${esc(feData.name)}」？</div>
+    <div class="fld"><div class="hint">删了就没了，恢复不了。已经走过的日子记录也一起删。</div></div>
+    <div class="act">
+      <button class="s" onclick="closeSheet()">取消</button>
+      <button class="p warn" onclick="feDeleteDo()">删掉</button>
+    </div>
+  `);
+}
+function feDeleteDo(){
+  const i = (S.routines||[]).findIndex(x=>x.id===feId);
+  if(i>=0) S.routines.splice(i,1);
+  save(); closeSheet(); feId = null; show("flow"); toast("删掉了");
+}
+
+/* ---------- 跑课层 ---------- */
+let rfData = null, rfIdx = 0, rfLeft = 0, rfTotal = 0, rfTimer = null, rfPaused = false, rfDone = [];
+function flowStart(id){
+  const r = (S.routines||[]).find(x=>x.id===id);
+  if(!r || !(r.steps||[]).length){ toast("这条日课还没有步骤"); return; }
+  rfData = r; rfIdx = 0; rfDone = []; rfPaused = false;
+  $("tabbar").style.display = "none";
+  $("rflow").classList.add("on");
+  document.body.style.overflow = "hidden";
+  rfPaint();
+}
+function rfFmt(sec){
+  const pad = n=>String(n).padStart(2,"0");
+  return pad(Math.floor(sec/60)) + ":" + pad(sec%60);
+}
+function rfPaint(){
+  const r = rfData, total = r.steps.length;
+  const s = r.steps[rfIdx];
+  const mins = Math.max(0, Math.round(+s.mins||0));
+  rfLeft = mins*60; rfTotal = mins*60;
+  const next = r.steps[rfIdx+1];
+  $("rfIdx").textContent = (rfIdx+1) + " / " + total;
+  $("rfProg").style.width = (rfIdx/total*100).toFixed(1) + "%";
+  $("rfBody").innerHTML = `
+    <div class="rem">NOW</div>
+    <div class="rtitle">${esc(s.title)}</div>
+    <div class="rsub">${mins ? "这一步 "+mins+" 分钟，到点自动切下一个。" : "这一步不计时，做完了点下面的键。"}</div>
+    <div class="rnum mono" id="rfClock">${rfFmt(rfLeft)}</div>
+    <div class="rbar"><i id="rfBar" style="width:0%"></i></div>
+    <div class="rnext">${next ? "下一步 · "+esc(next.title) : "最后一步 · 走完就收"}</div>
+  `;
+  $("rfFoot").innerHTML = `
+    <button class="main" onclick="rfNext(true)">这步做完了</button>
+    <div class="row">
+      <button id="rfPauseBtn" onclick="rfPause()">暂停</button>
+      <button onclick="rfSkip()">跳过</button>
+      ${mins?`<button onclick="rfMore()">＋1 分钟</button>`:`<button onclick="rfMore()" disabled style="opacity:.4">＋1 分钟</button>`}
+    </div>
+  `;
+  clearInterval(rfTimer);
+  if(mins) rfTimer = setInterval(rfTick, 1000);
+  if(navigator.vibrate) navigator.vibrate(8);
+}
+function rfTick(){
+  if(rfPaused) return;
+  rfLeft--;
+  const clock = $("rfClock"), bar = $("rfBar");
+  if(clock) clock.textContent = rfFmt(Math.max(0,rfLeft));
+  if(bar) bar.style.width = rfTotal ? (Math.min(100,(rfTotal-rfLeft)/rfTotal*100)).toFixed(1)+"%" : "100%";
+  if(rfLeft <= 0){
+    // 到点自动接力：这就是这条链自己会走的关键
+    clearInterval(rfTimer);
+    if(navigator.vibrate) navigator.vibrate([40,60,40]);
+    toast("时间到 · 自动进入下一步");
+    rfNext(true);
+  }
+}
+function rfPause(){
+  rfPaused = !rfPaused;
+  const btn = $("rfPauseBtn"), clock = $("rfClock");
+  if(btn) btn.textContent = rfPaused ? "继续" : "暂停";
+  if(clock) clock.classList.toggle("pause", rfPaused);
+}
+function rfMore(){
+  if(rfTotal) { rfLeft += 60; rfTotal += 60; }
+  const clock = $("rfClock");
+  if(clock) clock.textContent = rfFmt(Math.max(0,rfLeft));
+  toast("这一步多给 1 分钟");
+}
+function rfNext(done){
+  clearInterval(rfTimer);
+  rfDone.push(done ? "done" : "skip");
+  if(rfIdx >= rfData.steps.length-1){ rfFinish(); return; }
+  rfIdx++;
+  rfPaint();
+}
+function rfSkip(){ rfNext(false); }
+function rfFinish(){
+  const r = rfData;
+  const doneN = rfDone.filter(x=>x==="done").length;
+  const day = dayKey();
+  r.dates = r.dates || [];
+  const firstToday = !r.dates.includes(day);
+  if(firstToday) r.dates.push(day);
+  if(r.dates.length > 500) r.dates = r.dates.slice(-365);
+  save();
+  if(doneN>0) logAct("done", doneN);   // 计入活跃热力图的「完成」权重
+  const stk = flowStreak(r);
+  const mins = r.steps.reduce((a,s,i)=> a + (rfDone[i]==="done" ? (+s.mins||0) : 0), 0);
+  $("rfProg").style.width = "100%";
+  $("rfIdx").textContent = "DONE";
+  $("rfBody").innerHTML = `<div class="fin">
+    <div class="fe">${r.icon||"⛓️"}</div>
+    <div class="ft">今天这条走完了</div>
+    <div class="fs">${doneN} / ${r.steps.length} 步 · 约 ${mins} 分钟</div>
+    <div class="fstk">${firstToday ? (stk>1 ? "连续 "+stk+" 天 · 链子还连着" : "第 1 天 · 链子起头了") : "今天已完成 · 想再来一遍随时开始"}</div>
+  </div>`;
+  $("rfFoot").innerHTML = `<button class="main" onclick="rfExit()">收工</button>`;
+  if(navigator.vibrate) navigator.vibrate([30,50,30,50,80]);
+}
+function rfExit(){
+  clearInterval(rfTimer);
+  rfData = null;
+  $("rflow").classList.remove("on");
+  document.body.style.overflow = "";
+  $("tabbar").style.display = "";
+  renderFlow();
+}
+
+
 /* ---------------- 归档 / 删除 ---------------- */
 /* 首页一勾整份完成：全部步骤打成做完，再点一下全部退回没做 */
 function togglePlan(id){
@@ -3045,16 +3453,19 @@ function show(name){
   window.scrollTo(0,0);
   // Tab 栏只在两个一级 Tab 上显示；计划/完成/导航等二级页隐藏
   const tabbar = $("tabbar");
-  const isTop = (name === "home" || name === "pick");
+  const isTop = (name === "home" || name === "pick" || name === "flow");
   if(tabbar){
     tabbar.style.display = isTop ? "" : "none";
     if(isTop){
       $("tab-home").classList.toggle("on", name==="home");
       $("tab-pick").classList.toggle("on", name==="pick");
+      $("tab-flow").classList.toggle("on", name==="flow");
       curTab = name;
     }
   }
   if(name==="home") renderHome();
+  if(name==="flow") renderFlow();
+  if(name==="fedit") feditPaint();
   if(name==="pick"){
     // 首次进入自动排一次；之后切回来用缓存，不反复烧 Key（要刷新点「重新推荐」）
     if(!pickDone) runPick();

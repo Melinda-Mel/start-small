@@ -20,11 +20,14 @@ Turn a daunting task into tiny first steps you can start right away — and tell
 **今天先做：按截止日期排好，告诉你先动哪件 | Today's pick: sorted by deadline, tells you what to start**
 ![今天先做](screenshots/04-today.png)
 
-## 两个 Tab | Two tabs
+**日课：固定流程一条链，计时器带你走完 | Daily chain: a fixed routine walked through with a timer**
+![日课](screenshots/05-flow.png)
 
-底部有两个 Tab，对应两种卡住的时刻：
+## 三个 Tab | Three tabs
 
-There are two tabs at the bottom, for the two moments when you get stuck:
+底部有三个 Tab，对应几种卡住的时刻：
+
+There are three tabs at the bottom, for the different moments when you get stuck:
 
 **💡 给我方案（左边）** —— 用来拆解。
 把一件让你发怵的大事随手写进去，点「给我方案」，它会自动拆成几个能立刻上手的小步骤。适合"我知道要做，但不知道从哪下手"的时候。
@@ -42,8 +45,8 @@ It takes all your unfinished plans, sorts them by deadline, and flat-out tells y
    Download `index.html`: open the file, click "Raw / Download" at the top right, save it locally, then double-click to open it in a browser.
 2. 第一次打开会让你填 **DeepSeek API Key**。去 [platform.deepseek.com](https://platform.deepseek.com) 注册、充值几元、创建一个 Key，复制粘贴进来。
    On first open you'll be asked for a **DeepSeek API Key**. Sign up at [platform.deepseek.com](https://platform.deepseek.com), add a little credit, create a key, and paste it in.
-3. 不知道怎么拆 → 用左边的「给我方案」；不知道先做哪个 → 用右边的「今天先做」。
-   Don't know how to break it down → use the left tab "给我方案". Don't know what to do first → use the right tab "今天先做".
+3. 不知道怎么拆 → 用左边的「给我方案」；不知道先做哪个 → 用中间的「今天先做」；每天固定要做的事 → 用右边的「日课」，点开始跟着计时走。
+   Don't know how to break it down → "给我方案" (left). Don't know what to do first → "今天先做" (middle). Fixed daily routine → "日课" (right), hit start and follow the timer.
 4. 拆好之后点「接着走」，一次只显示一步，还会帮你计时。做完一步再走下一步。
    After planning, tap "接着走" (Keep going) to focus on one step at a time, with a timer. Finish one step before moving to the next.
 
@@ -62,6 +65,12 @@ The breakdown follows a fixed strategy, inspired by Goblin Tools' Magic ToDo and
   Stopping at "publish the first post" is only half a plan — reviewing data, iterating, growth strategy, and business ideas each get their own steps.
 - **长口喷自动加步 | Longer rants, more steps**：原话超过约 120 字，步数预算自动升一档，避免大项目被挤成 8 步；嫌多可以在设置里调「粗」。
   Rants over ~120 characters automatically get a bigger step budget, so big projects don't get squeezed into 8 steps. Prefer fewer? Set it to "粗" (coarse) in Settings.
+
+
+**⛓️ 日课（右边）** —— 用来过每天固定要做的事。
+把固定流程（晨间启动、睡前复盘这类）排成一条链，点开始，计时器一步步带你走完，今天不需要做任何决定。断签不清零，只记好日子。
+**⛓️ Daily chain (right)** — for the things you do every day.
+Line up a fixed routine (morning kick-off, evening review), hit start, and a timer walks you through step by step — no decisions needed today. Streaks never reset; only the good days count.
 
 ## 常见问题 | FAQ
 
