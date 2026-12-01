@@ -4,6 +4,17 @@
 
 Turn a daunting task into tiny first steps you can start right away. A single-file web app; your data stays in your own browser.
 
+## 长什么样 | Screenshots
+
+**首页：想到什么就说什么，一键拆解 | Home: say what's on your mind, get a plan**
+![首页](screenshots/01-home.png)
+
+**计划详情：拆成微步骤，一次只做一步 | Plan: broken into micro-steps, one at a time**
+![计划详情](screenshots/02-plan.png)
+
+**今天先做：按截止日期排好，告诉你先动哪件 | Today's pick: sorted by deadline, tells you what to start**
+![今天先做](screenshots/03-today.png)
+
 ## 怎么用 | How to use
 
 1. 下载 `index.html`，用浏览器打开（双击即可）。
