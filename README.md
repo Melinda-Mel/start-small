@@ -12,8 +12,11 @@ Turn a daunting task into tiny first steps you can start right away. A single-fi
 **计划详情：拆成微步骤，一次只做一步 | Plan: broken into micro-steps, one at a time**
 ![计划详情](screenshots/02-plan.png)
 
+**执行页：点「接着走」进入，只显示当前一步 + 计时 | Focus mode: tap "接着走" for one step at a time, with a timer**
+![执行页](screenshots/03-nav.png)
+
 **今天先做：按截止日期排好，告诉你先动哪件 | Today's pick: sorted by deadline, tells you what to start**
-![今天先做](screenshots/03-today.png)
+![今天先做](screenshots/04-today.png)
 
 ## 怎么用 | How to use
 
