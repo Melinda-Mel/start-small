@@ -36,14 +36,41 @@ It takes all your unfinished plans, sorts them by deadline, and flat-out tells y
 
 ## 怎么用 | How to use
 
-1. 下载 `index.html`，用浏览器打开（双击即可）。
-   Download `index.html` and open it in a browser (double-click works).
+1. 下载 `index.html`：点进这个文件，在右上角点「Raw / 下载」另存到本地，然后双击用浏览器打开即可。
+   Download `index.html`: open the file, click "Raw / Download" at the top right, save it locally, then double-click to open it in a browser.
 2. 第一次打开会让你填 **DeepSeek API Key**。去 [platform.deepseek.com](https://platform.deepseek.com) 注册、充值几元、创建一个 Key，复制粘贴进来。
    On first open you'll be asked for a **DeepSeek API Key**. Sign up at [platform.deepseek.com](https://platform.deepseek.com), add a little credit, create a key, and paste it in.
 3. 不知道怎么拆 → 用左边的「给我方案」；不知道先做哪个 → 用右边的「今天先做」。
    Don't know how to break it down → use the left tab "给我方案". Don't know what to do first → use the right tab "今天先做".
 4. 拆好之后点「接着走」，一次只显示一步，还会帮你计时。做完一步再走下一步。
    After planning, tap "接着走" (Keep going) to focus on one step at a time, with a timer. Finish one step before moving to the next.
+
+## 常见问题 | FAQ
+
+**为什么不内置一个 Key，要我自己填？**
+内置就等于替所有人付 API 费用，也把别人的用量堆到同一个账号上。这里不内置任何密钥，Key 只存在你自己的浏览器里，不上传、不进备份。
+**Why isn't a key built in — why do I need my own?**
+A built-in key would mean paying for everyone's API calls and piling their usage onto one account. No key is bundled here; yours stays in your own browser and is never uploaded or backed up.
+
+**断网还能用吗？**
+拆解任务和「今天先做」排序要联网调 DeepSeek；已经拆好的计划、执行页的倒计时、本机数据都不需要网。
+**Does it work offline?**
+Breaking a task down and the "Today's pick" ranking need the internet for DeepSeek. Once a plan exists, the focus page with its timer and all your local data work offline.
+
+**数据会丢吗？**
+数据只存在浏览器里，清浏览器数据或换浏览器就没了。设置里有「导出备份 / 导入备份」，建议偶尔导出一份存着。没有云同步，这是刻意的。
+**Can I lose my data?**
+Data lives only in the browser — clearing browser data or switching browsers erases it. There's an export/import backup in Settings; export a copy now and then. No cloud sync is intentional.
+
+**手机上能用吗？**
+能。用手机浏览器打开 `index.html` 就行，加到主屏幕后跟 App 一样。上面的截图就是手机界面。
+**Can I use it on my phone?**
+Yes. Open `index.html` in a mobile browser; add it to the home screen and it acts like an app. The screenshots above are the mobile view.
+
+**代码能改吗？**
+能，MIT 许可，随便改、随便分发。
+**Can I change the code?**
+Yes — MIT licensed. Fork it, change it, share it.
 
 ## 隐私 | Privacy
 
@@ -60,3 +87,19 @@ It takes all your unfinished plans, sorts them by deadline, and flat-out tells y
   An internet connection is required to call DeepSeek for planning (uses your own key's quota, very low cost).
 - 建议用 Chrome / Edge / Safari 最新版。
   Recommended: latest Chrome / Edge / Safari.
+
+## 技术 | Tech
+
+- 单个 HTML 文件，双击就能用——不用安装、不用构建、没有第三方依赖。
+  One HTML file, double-click to run — no install, no build, no third-party dependencies.
+- 原生 HTML / CSS / JavaScript，数据存浏览器 localStorage。
+  Plain HTML / CSS / JavaScript; data lives in localStorage.
+- 只在拆解和排序时调 DeepSeek（Flash 模型，便宜）。
+  DeepSeek (the cheap Flash model) is called only for planning and ranking.
+- 完整可读、不混淆、无云同步——想审查代码一眼看得清。
+  Fully readable, unminified, no cloud sync — easy to audit.
+
+## 许可证 | License
+
+MIT——随便用、随便改，保留版权声明即可。详见 [LICENSE](LICENSE)。
+MIT — use it, change it, share it; just keep the copyright notice. See [LICENSE](LICENSE).
