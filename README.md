@@ -90,6 +90,23 @@ Yes — MIT licensed. Fork it, change it, share it.
 - 建议用 Chrome / Edge / Safari 最新版。
   Recommended: latest Chrome / Edge / Safari.
 
+## 灵感来源 | Inspired by
+
+这个工具的思路，是一条从心理学研究一路传下来的链子：
+The idea behind this tool traces back through a chain, starting in psychology research:
+
+- **Goblin Tools**（[goblin.tools](https://goblin.tools)）——比利时工程师 Bram De Buyser 一个人写和维护的免费网页工具。它的 Magic ToDo 把大任务拆成小步骤，是给 ADHD 和神经多样性人群设计的，靠的是认知行为疗法里的「任务外化」：第一步越小，越容易开始。
+  **Goblin Tools** ([goblin.tools](https://goblin.tools)) — a free web toolkit written and maintained by a single Belgian engineer, Bram De Buyser. Its Magic ToDo breaks big tasks into small steps, designed for ADHD and neurodivergent people, drawing on "task externalization" from cognitive behavioral therapy: the smaller the first step, the easier it is to start.
+
+- **PlanCoach**——iOS App，把这套拆解思路做成了带 AI 教练角色的产品，主打「极致具体」的步骤。2025 年小红书 × Google Cloud 黑客松效率赛道一等奖。
+  **PlanCoach** — an iOS app that turned this breakdown approach into a product with AI coach characters, focused on extremely concrete steps. First prize in the Efficiency track at the 2025 Xiaohongshu × Google Cloud hackathon.
+
+**日拱一卒 | Start Small** 站在这些前人的基础上，把同一套想法做成开源、单文件、数据只在你自己手里的版本。
+**Start Small** builds on their work: the same idea, as an open-source, single-file version where your data stays with you.
+
+代码完全独立编写，未使用任何一方的源码。
+All code is written from scratch; no source code from any of the above is used.
+
 ## 技术 | Tech
 
 - 单个 HTML 文件，双击就能用——不用安装、不用构建、没有第三方依赖。
