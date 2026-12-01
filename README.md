@@ -1,5 +1,7 @@
 # 日拱一卒 | Start Small
 
+🚀 **在线试用 | Try it online**：https://melinda-mel.github.io/start-small/ ——打开就能用，不用下载。Open it and start using it right away, no download needed.
+
 把拖延症任务拆成能立刻上手的小步骤，一步步做完；也帮你从一堆事里排出「今天先做哪件」，不用卡在选哪个上。单文件网页应用，数据只存在你自己的浏览器里。
 
 Turn a daunting task into tiny first steps you can start right away — and tell you which one to do first, so you never get stuck deciding. A single-file web app; your data stays in your own browser.
