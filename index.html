@@ -2046,7 +2046,7 @@ function renderHome(){
   }).join("")
     : `<div class="empty">拆过的计划会出现在这里。</div>`;
 
-  const ids = S.ideas || [];
+  const ids = sortedIdeas(S.ideas);
   const liveIdeas = ids.filter(i=>!i.archived);
   const archIdeaN = ids.length - liveIdeas.length;
   $("ideaCount").textContent = liveIdeas.length;
@@ -3070,8 +3070,22 @@ function openAllHist(){
 }
 
 /* 全部灵感（未归档的） */
+// 灵感按「新增时间从新到旧」排：新记的排最上面。
+// 新数据有 ts（精确时间），老数据只有「12月5日」，按日期解析；同一天的保持原来的先后。
+function sortedIdeas(arr){
+  function key(i){
+    if(!i) return 0;
+    if(typeof i.ts === "number" && i.ts > 0) return i.ts;
+    const m = String(i.when||"").match(/(\d{1,2})月(\d{1,2})日/);
+    if(m) return new Date(new Date().getFullYear(), Number(m[1])-1, Number(m[2])).getTime();
+    return 0;
+  }
+  return (arr||[]).map((x,idx)=>({x,idx,k:key(x)}))
+    .sort((a,b)=> (b.k - a.k) || (a.idx - b.idx))
+    .map(o=>o.x);
+}
 function openAllIdeas(){
-  const live = (S.ideas||[]).filter(i=>!i.archived);
+  const live = sortedIdeas(S.ideas).filter(i=>!i.archived);
   openSheet(`
     <div class="grab"></div>
     <div class="sh-t">全部灵感 ${live.length} 条</div>
@@ -3241,7 +3255,7 @@ function addIdea(){
 function doIdea(){
   const t = $("e-idea").value.trim();
   if(!t){ closeSheet(); return; }
-  S.ideas.unshift({id: uid(), text:t, when:today()}); save();
+  S.ideas.unshift({id: uid(), text:t, when:today(), ts: Date.now()}); save();
   logAct("idea", 1);
   closeSheet(); renderHome(); toast("存进灵感本了");
 }

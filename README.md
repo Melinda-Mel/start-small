@@ -55,6 +55,17 @@ Line up a fixed routine (morning kick-off, evening review), hit start, and a tim
 4. 拆好之后点「接着走」，一次只显示一步，还会帮你计时。做完一步再走下一步。
    After planning, tap "接着走" (Keep going) to focus on one step at a time, with a timer. Finish one step before moving to the next.
 
+## 最近更新 | Recent changes
+
+- **灵感本按新到旧排 | Ideas sorted newest-first**: 新记的念头排最上面，同一天的按记的先后；老数据也能正确排序。
+  Newly saved ideas appear at the top; ideas from the same day keep their original order. Older entries sort correctly too.
+- **灵感不再被吞 | No more lost ideas**: 老数据补齐独立编号，同一天记两条一样的内容也会各自保留。
+  Legacy entries get stable IDs, so two identical thoughts on the same day are both kept.
+- **步骤排序更稳 | More reliable ranking**: 「今天先做」优先看截止日期，没日期的交给 AI 排；点第一名直接接着做。
+  "Do today" ranks by deadline first, then AI for the rest; tapping the top item opens it right away.
+- **日课 Tab | Daily chain tab**: 固定流程排成链，计时器带你一步步走，断签不清零。
+  Fixed routines as chains with a step-by-step timer; missing a day never resets your streak.
+
 ## 拆解策略 | How it breaks things down
 
 拆解不是随便切段，背后有一套固定策略。灵感来自 Goblin Tools 的 Magic ToDo，结合 ADHD 用户「动不了」的实际卡点重新设计：
