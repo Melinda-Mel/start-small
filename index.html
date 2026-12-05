@@ -634,7 +634,7 @@ textarea{resize:none}
 }
 .sheet .fld textarea{min-height:110px;line-height:1.6}
 .sheet .fld .hint{font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.65;letter-spacing:0}
-/* 内置密钥：只读展示，不给输入框 */
+/* 密钥行样式。设置里是输入框，密钥由用户自己填。 */
 .sheet .keyro{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
   background:var(--paper);border:1px solid var(--line);border-radius:2px;
@@ -1207,8 +1207,7 @@ function load(){
 function save(){
   if(!LOAD_OK){ console.warn("数据读取失败，已跳过本次写入"); return; }
   try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){}
-  // 云同步：本地存好后，若已登录则异步推到云端（防抖，避免打字时疯狂请求）
-  // 由第二个 script 块挂到 window 上；未加载完成时安全跳过
+  // 开源版不做云同步。第二个 script 挂的是空函数，这里调用它不会上传数据。
   if(typeof window.cloudPushSchedule === "function") window.cloudPushSchedule();
 }
 
@@ -2149,9 +2148,9 @@ function normStep(s){
 }
 function handleErr(e){
   const m = String(e.message||e);
-  if(m==="NO_KEY"){ toast("内置密钥没加载上，刷新一下页面"); return; }
-  if(/HTTP 401/.test(m)){ toast("内置密钥失效了，跟我说一声"); return; }
-  if(/HTTP 402|Insufficient|余额/i.test(m)){ toast("额度不够了，等我一会"); return; }
+  if(m==="NO_KEY"){ toast("还没填 Key。打开设置，贴上你自己的 DeepSeek Key"); return; }
+  if(/HTTP 401/.test(m)){ toast("这个 Key 被拒绝了。到设置里换成你自己的 Key"); return; }
+  if(/HTTP 402|Insufficient|余额/i.test(m)){ toast("这个 Key 的额度不够了，去 DeepSeek 充值后再试"); return; }
   if(/HTTP 429/.test(m)){ toast("调太快了，等几秒再试"); return; }
   if(/Failed to fetch|NetworkError|abort/i.test(m)){
     toast("连不上，检查网络后重试"); return;
@@ -3364,7 +3363,7 @@ function openSettings(needKey){
       $("e-model").querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
     };
   });
-  // 面板生成后，把云同步登录状态画上去
+  // 面板生成后刷新「仅本机」状态条（没有登录，也没有云同步）
   if(typeof window.paintSyncUI === "function") window.paintSyncUI();
   const vt = $("verTx"); if(vt) vt.textContent = APP_VER;
 }
