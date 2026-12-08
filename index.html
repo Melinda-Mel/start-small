@@ -2014,7 +2014,7 @@ function renderHome(){
     </div>`).join("")
     : `<div class="empty">还没有。把跑顺的计划存成路线，下次一键开跑。</div>`;
 
-  const allPlans = S.plans || [];
+  const allPlans = sortedPlans(S.plans || []);
   const live = allPlans.filter(p=>!p.archived);
   const archN = allPlans.length - live.length;
   const hs = live.slice(0,6);
@@ -2120,7 +2120,7 @@ async function startPlan(){
       reask: [],
       title: (String(out.title||"").trim().slice(0,24)) || task.slice(0,24),
       line: detime(out.line) || "",
-      coach: "w", when: today(),
+      coach: "w", when: today(), ts: Date.now(),
       steps: (out.steps||[]).map(normStep).filter(s=>s.title),
       doneCount: 0
     };
@@ -2668,7 +2668,7 @@ function startRoute(id){
   if(!r) return;
   const plan = {
     id: uid(), title: r.name, line: "从路线库开跑。", coach:"w",
-    when: today(), doneCount: 0,
+    when: today(), ts: Date.now(), doneCount: 0,
     steps: r.steps.map(s=>({...s,state:"todo"}))
   };
   S.plans.unshift(plan); save(); openPlan(plan);
@@ -3033,7 +3033,7 @@ function doDelete(id, src){
   toast("删掉了");
 }
 function openArchive(){
-  const arc = (S.plans||[]).filter(p=>p.archived);
+  const arc = sortedPlans(S.plans||[]).filter(p=>p.archived);
   openSheet(`
     <div class="grab"></div>
     <div class="sh-t">归档 ${arc.length} 份</div>
@@ -3052,7 +3052,7 @@ function openArchive(){
 
 /* 全部历史计划（未归档的），点开可继续操作 */
 function openAllHist(){
-  const live = (S.plans||[]).filter(p=>!p.archived);
+  const live = sortedPlans(S.plans||[]).filter(p=>!p.archived);
   openSheet(`
     <div class="grab"></div>
     <div class="sh-t">全部计划 ${live.length} 份</div>
@@ -3077,6 +3077,19 @@ function sortedIdeas(arr){
     if(!i) return 0;
     if(typeof i.ts === "number" && i.ts > 0) return i.ts;
     const m = String(i.when||"").match(/(\d{1,2})月(\d{1,2})日/);
+    if(m) return new Date(new Date().getFullYear(), Number(m[1])-1, Number(m[2])).getTime();
+    return 0;
+  }
+  return (arr||[]).map((x,idx)=>({x,idx,k:key(x)}))
+    .sort((a,b)=> (b.k - a.k) || (a.idx - b.idx))
+    .map(o=>o.x);
+}
+/* 计划列表也按「新增时间新的在上」排：只在显示时排，不改存储顺序，避免影响同步 */
+function sortedPlans(arr){
+  function key(p){
+    if(!p) return 0;
+    if(typeof p.ts === "number" && p.ts > 0) return p.ts;
+    const m = String(p.when||"").match(/(\d{1,2})月(\d{1,2})日/);
     if(m) return new Date(new Date().getFullYear(), Number(m[1])-1, Number(m[2])).getTime();
     return 0;
   }
