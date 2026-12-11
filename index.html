@@ -150,6 +150,21 @@ textarea{resize:none}
   background:transparent;color:var(--sub);
 }
 .mini:active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* 首页小 Tab：最近 / 灵感 */
+.subtabs{
+  display:flex;gap:22px;align-items:center;
+  margin:14px 0 0;padding:0 0 9px;border-bottom:1px solid #ddd9ca;
+}
+.subtabs .st{
+  position:relative;background:none;border:0;padding:2px 0 4px;
+  font-size:12px;letter-spacing:.06em;color:var(--mut);
+}
+.subtabs .st .n{font-family:var(--mono);font-size:10px;margin-left:3px;opacity:.75}
+.subtabs .st.on{color:var(--ink);font-weight:600}
+.subtabs .st.on::after{
+  content:"";position:absolute;left:0;right:0;bottom:-10px;
+  height:2px;background:var(--acc);border-radius:2px;
+}
 /* 列表：没有卡片，只有横线 */
 .rowcard{
   display:flex;align-items:center;width:100%;text-align:left;
@@ -920,25 +935,16 @@ textarea{resize:none}
     <div class="sec-t"><span>路线库</span><span class="mono" id="routeCount">0</span></div>
     <div id="routes"></div>
 
-    <div class="sec-t">
-      <span>最近</span>
-      <span class="grp">
-        <button class="mini" id="allHistBtn" onclick="openAllHist()" style="display:none">全部 ›</button>
+    <div class="subtabs" id="subtabs">
+      <button class="st on" id="st-recent" onclick="switchSub('recent')">最近<span class="n" id="histCount">0</span></button>
+      <button class="st" id="st-idea" onclick="switchSub('idea')">灵感<span class="n" id="ideaCount">0</span></button>
+      <span class="grp" style="margin-left:auto">
         <button class="mini" id="archBtn" onclick="openArchive()" style="display:none">归档 0</button>
-        <span class="mono" id="histCount">0</span>
-      </span>
-    </div>
-    <div id="hist"></div>
-
-    <div class="sec-t">
-      <span>灵感本</span>
-      <span class="grp">
-        <button class="mini" id="allIdeaBtn" onclick="openAllIdeas()" style="display:none">全部 ›</button>
         <button class="mini" id="ideaArchBtn" onclick="openIdeaArchive()" style="display:none">归档 0</button>
-        <span class="mono" id="ideaCount">0</span>
       </span>
     </div>
-    <div id="ideas"></div>
+    <div id="pane-recent"><div id="hist"></div></div>
+    <div id="pane-idea" style="display:none"><div id="ideas"></div></div>
 
     <div class="stat-line mono" id="statline"></div>
 
@@ -1995,6 +2001,17 @@ function renderHeat(){
   }
 }
 
+/* 首页小 Tab：最近 / 灵感。纯显示切换，不影响数据 */
+let homeSub = "recent";
+function switchSub(name){
+  homeSub = name;
+  const r = $("pane-recent"), i = $("pane-idea");
+  if(r) r.style.display = name==="recent" ? "" : "none";
+  if(i) i.style.display = name==="idea" ? "" : "none";
+  const sr = $("st-recent"), si = $("st-idea");
+  if(sr) sr.classList.toggle("on", name==="recent");
+  if(si) si.classList.toggle("on", name==="idea");
+}
 function renderHome(){
   paintHomeClock();
   clearInterval(homeClockTimer);
@@ -2017,16 +2034,13 @@ function renderHome(){
   const allPlans = sortedPlans(S.plans || []);
   const live = allPlans.filter(p=>!p.archived);
   const archN = allPlans.length - live.length;
-  const hs = live.slice(0,6);
   $("histCount").textContent = live.length;
   const ab = $("archBtn");
   if(ab){
     ab.style.display = archN ? "" : "none";
     ab.textContent = `归档 ${archN}`;
   }
-  const ahb = $("allHistBtn");
-  if(ahb) ahb.style.display = live.length > 6 ? "" : "none";
-  $("hist").innerHTML = hs.length ? hs.map(p=>{
+  $("hist").innerHTML = live.length ? live.map(p=>{
     const fin = p.steps.length && p.steps.every(s=>s.state==="done");
     const total = p.steps.length || 0;
     const done = p.doneCount || 0;
@@ -2055,9 +2069,7 @@ function renderHome(){
     iab.style.display = archIdeaN ? "" : "none";
     iab.textContent = `归档 ${archIdeaN}`;
   }
-  const aib = $("allIdeaBtn");
-  if(aib) aib.style.display = liveIdeas.length > 6 ? "" : "none";
-  $("ideas").innerHTML = liveIdeas.length ? liveIdeas.slice(0,6).map(i=>`
+  $("ideas").innerHTML = liveIdeas.length ? liveIdeas.map(i=>`
     <div class="idealine">
       <span class="t">${esc(i.text)}</span>
       <span class="w mono">${esc(i.when||"")}</span>
@@ -2071,6 +2083,7 @@ function renderHome(){
     $("statline").textContent = "本地数据没读出来，已暂停写入并留了原始备份 —— 先别在这个地址新建任务";
   }
   renderHeat();
+  switchSub(homeSub);   // 恢复最近/灵感小 Tab 的显示状态
 }
 function addChip(t){
   const el=$("task");
