@@ -57,6 +57,8 @@ Line up a fixed routine (morning kick-off, evening review), hit start, and a tim
 
 ## 最近更新 | Recent changes
 
+- **首页双小 Tab | Home subtabs**: 首页「最近 / 灵感」分成两个小标签，切换查看，任务和灵感全部铺开不再只显示 6 条。
+  The home screen splits into "Recent / Ideas" subtabs; switch between them and see every entry — no more six-item cutoff.
 - **灵感本按新到旧排 | Ideas sorted newest-first**: 新记的念头排最上面，同一天的按记的先后；老数据也能正确排序。
   Newly saved ideas appear at the top; ideas from the same day keep their original order. Older entries sort correctly too.
 - **灵感不再被吞 | No more lost ideas**: 老数据补齐独立编号，同一天记两条一样的内容也会各自保留。
