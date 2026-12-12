@@ -1,0 +1,16 @@
+name: invariants
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: README 里能机械检查的行为
+        run: node tests/invariants.mjs
