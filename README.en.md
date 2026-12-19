@@ -38,7 +38,7 @@
 
 - [Why this exists](#why-this-exists)
 - [30-second quickstart](#30-second-quickstart)
-- [Three tabs for three kinds of stuck](#three-tabs-for-three-kinds-of-stuck)
+- [Four tabs for four kinds of stuck](#four-tabs-for-four-kinds-of-stuck)
 - [How it breaks things down](#how-it-breaks-things-down)
 - [More inside](#more-inside)
 - [Privacy & zero credentials](#privacy--zero-credentials)
@@ -75,9 +75,9 @@ To run it locally (fully offline data):
 
 On mobile: open the online version in your phone browser, or save `index.html` to your phone and open it there; "Add to Home Screen" makes it feel like an app.
 
-## Three tabs for three kinds of stuck
+## Four tabs for four kinds of stuck
 
-Three tabs at the bottom, each aimed at a specific blocker instead of piling on features.
+Four tabs at the bottom, each aimed at a specific blocker instead of piling on features.
 
 ### 💡 Give me a plan — "I don't know where to start"
 
@@ -85,9 +85,9 @@ Type the big, intimidating task in plain words (no formatting needed) and hit th
 
 For: *"I know I have to do it, but I don't know where to begin."*
 
-### 🎯 Today's pick — "I don't know what to do first"
+### 🔲 Four quadrants — "I don't know what to do first"
 
-It sorts every unfinished plan by deadline and flat-out tells you "start with this one today" — tap and you're straight into the task. Plans without a deadline are weighed by AI.
+Your in-progress tasks are laid out in a 2×2 matrix by important / urgent: do important-and-urgent now, schedule important-not-urgent, delegate urgent-not-important, and drop the rest. Tap the arrow on a card to move it between quadrants, or use "AI sort" to classify everything at once.
 
 For: *"Too many things piled up, and I freeze over which one to start."* For people with procrastination or ADHD, not knowing the priority is often the real blocker — this tab removes that decision for you.
 
@@ -96,6 +96,12 @@ For: *"Too many things piled up, and I freeze over which one to start."* For peo
 Line up a fixed routine (morning kick-off, evening review, video learning) as a chain. Hit start and a timer walks you through step by step — no decisions needed today. Finishing logs the day; **missing a day never resets your streak — only the good days count.**
 
 For: *"I want to get up early / read / exercise every day, but I can't keep it up alone."*
+
+### 🧭 Where I'm stuck — "It's not laziness, I'm blocked"
+
+Not sure whether it's perfectionism, an empty battery, or plain resistance? A few quick questions produce a tailored breakdown and a concrete next step.
+
+For: *"I want to do it, but the moment I start I freeze."*
 
 ## How it breaks things down
 
@@ -140,7 +146,7 @@ A built-in key would mean paying for everyone's API calls and piling their usage
 <details>
 <summary><b>Does it work offline?</b></summary>
 
-Breaking a task down and the "Today's pick" ranking need the internet for DeepSeek. Once a plan exists, the focus page with its timer, the whole Daily chain feature, and all your local data work offline.
+Breaking a task down, the "Four quadrants" sorting, and the "Where I'm stuck" analysis need the internet for DeepSeek. Once a plan exists, the focus page with its timer, the whole Daily chain feature, and all your local data work offline.
 </details>
 
 <details>
